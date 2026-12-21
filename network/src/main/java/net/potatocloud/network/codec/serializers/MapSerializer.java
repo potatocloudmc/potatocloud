@@ -33,7 +33,7 @@ public final class MapSerializer<K, V> implements TypeSerializer<Map<K, V>> {
 
     @Override
     public Map<K, V> read(PacketBuffer buffer) {
-        final int size = buffer.readVarInt();
+        final int size = buffer.readLength();
         if (size == -1) {
             return new HashMap<>();
         }

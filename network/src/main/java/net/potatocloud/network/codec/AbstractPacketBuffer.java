@@ -13,6 +13,15 @@ public abstract class AbstractPacketBuffer implements PacketBuffer {
     }
 
     @Override
+    public int readLength() {
+        final int length = readVarInt();
+        if (length < -1 || length > readableBytes()) {
+            throw new IllegalStateException("Invalid length " + length + ", only " + readableBytes() + " bytes readable");
+        }
+        return length;
+    }
+
+    @Override
     public void writeString(String s) {
         write(s, String.class);
     }

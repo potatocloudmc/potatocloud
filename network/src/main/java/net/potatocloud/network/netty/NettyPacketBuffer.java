@@ -12,6 +12,11 @@ public final class NettyPacketBuffer extends AbstractPacketBuffer {
     }
 
     @Override
+    public int readableBytes() {
+        return buf.readableBytes();
+    }
+
+    @Override
     public void writeByte(byte b) {
         buf.writeByte(b);
     }

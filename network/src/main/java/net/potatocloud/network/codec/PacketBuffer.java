@@ -34,6 +34,10 @@ public interface PacketBuffer {
 
     int readVarInt();
 
+    int readableBytes();
+
+    int readLength();
+
     void writeString(String s);
 
     String readString();

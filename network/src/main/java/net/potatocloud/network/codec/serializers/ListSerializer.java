@@ -30,7 +30,7 @@ public final class ListSerializer<T> implements TypeSerializer<List<T>> {
 
     @Override
     public List<T> read(PacketBuffer buffer) {
-        final int size = buffer.readVarInt();
+        final int size = buffer.readLength();
         if (size == -1) {
             return new ArrayList<>();
         }

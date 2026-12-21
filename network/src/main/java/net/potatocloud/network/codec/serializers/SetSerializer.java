@@ -30,7 +30,7 @@ public final class SetSerializer<T> implements TypeSerializer<Set<T>> {
 
     @Override
     public Set<T> read(PacketBuffer buffer) {
-        final int size = buffer.readVarInt();
+        final int size = buffer.readLength();
         if (size == -1) {
             return new HashSet<>();
         }

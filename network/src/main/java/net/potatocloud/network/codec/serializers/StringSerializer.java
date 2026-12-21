@@ -20,7 +20,7 @@ public final class StringSerializer implements TypeSerializer<String> {
 
     @Override
     public String read(PacketBuffer buffer) {
-        int length = buffer.readVarInt();
+        int length = buffer.readLength();
         if (length == -1) {
             return null;
         }
