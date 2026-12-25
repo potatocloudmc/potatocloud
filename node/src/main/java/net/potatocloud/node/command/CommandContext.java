@@ -7,8 +7,6 @@ public class CommandContext {
 
     private final Map<String, Object> values = new HashMap<>();
 
-    private CommandError error;
-
     public Map<String, Object> values() {
         return values;
     }
@@ -24,10 +22,6 @@ public class CommandContext {
 
     public boolean has(String key) {
         return values.containsKey(key);
-    }
-
-    public boolean isSuccess() {
-        return error == null;
     }
 
     public record ParseResult(CommandContext context, int parsedArguments, boolean complete, String errorMessage) {

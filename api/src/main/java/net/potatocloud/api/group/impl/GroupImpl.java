@@ -53,12 +53,7 @@ public class GroupImpl implements Group {
                 minServices, maxServices, staticServices, fallback, maintenance, startPriority, startPercentage, new ArrayList<>(), properties);
 
         addTemplate(Template.of("every"));
-
-        final Platform platform = platform();
-        if (platform != null) {
-            addTemplate(Template.of(platform.proxy() ? "every_proxy" : "every_service"));
-        }
-
+        addTemplate(Template.of(platform().proxy() ? "every_proxy" : "every_service"));
         addTemplate(Template.of(name));
     }
 

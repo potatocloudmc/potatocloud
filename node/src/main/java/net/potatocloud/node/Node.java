@@ -100,7 +100,7 @@ public final class Node extends CloudAPI {
         configLoader.load();
         migrationManager.migrate();
         VersionFile.write(CloudAPI.VERSION);
-        this.config = configLoader.reload();
+        this.config = configLoader.load();
 
         this.commandManager = new CommandManager();
         this.console = new Console(config, commandManager);

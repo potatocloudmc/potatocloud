@@ -20,10 +20,7 @@ public final class ProxyUtils {
     }
 
     public static boolean isProxyModernForwarding() {
-        if (getProxyGroup() == null) {
-            return false;
-        }
-
-        return getProxyGroup().get(DefaultProperties.VELOCITY_MODERN_FORWARDING);
+        final Group proxyGroup = getProxyGroup();
+        return proxyGroup != null && proxyGroup.get(DefaultProperties.VELOCITY_MODERN_FORWARDING);
     }
 }

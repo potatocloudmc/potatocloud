@@ -63,7 +63,6 @@ public class DownloadManager {
         if (version.local()) {
             if (Files.notExists(platformJarPath)) {
                 logger.error("Platform &a" + platform.name() + " &7version &a" + version.name() + " &7does not exist!");
-                return;
             }
             return;
         }
@@ -116,11 +115,6 @@ public class DownloadManager {
 
     private void download(Platform platform, PlatformVersion version, Path platformJarPath) {
         logger.info("&7Downloading platform &a" + platform.name() + "&7 version &a" + version.name());
-
-        if (version.downloadUrl() == null || version.downloadUrl().isEmpty()) {
-            logger.error("No download URL found for platform: " + platform.name());
-            return;
-        }
 
         if (version.downloadUrl().toLowerCase().endsWith(".zip")) {
             downloadServerArchive(version.downloadUrl(), platformJarPath);

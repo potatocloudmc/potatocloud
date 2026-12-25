@@ -49,9 +49,6 @@ public class CloudPlayerManagerImpl implements CloudPlayerManager {
     }
 
     public void registerPlayerLocal(CloudPlayer player) {
-        if (onlinePlayers.contains(player)) {
-            return;
-        }
         onlinePlayers.add(player);
     }
 
@@ -65,9 +62,6 @@ public class CloudPlayerManagerImpl implements CloudPlayerManager {
     }
 
     public void unregisterPlayerLocal(CloudPlayer player) {
-        if (!onlinePlayers.contains(player)) {
-            return;
-        }
         onlinePlayers.remove(player);
     }
 

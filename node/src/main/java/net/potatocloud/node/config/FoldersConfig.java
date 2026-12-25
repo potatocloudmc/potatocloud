@@ -11,7 +11,6 @@ public record FoldersConfig(
         String modules,
         String logs,
         @JsonProperty("log-archive") String logArchive,
-        String data,
-        String backups
+        String data
 ) {}
  

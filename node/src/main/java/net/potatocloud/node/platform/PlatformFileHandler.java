@@ -98,10 +98,6 @@ public class PlatformFileHandler {
     }
 
     private void mergeWithDefaults() {
-        if (!Files.exists(file)) {
-            return;
-        }
-
         // load default from resources
         PlatformsConfig defaults = loadDefaultConfig();
         if (defaults == null) {

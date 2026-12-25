@@ -91,7 +91,6 @@ public final class ServiceStartScheduler {
 
     private void run() {
         groupManager.groups().stream()
-                .filter(group -> groupManager.exists(group.name()))
                 .filter(this::isLocalNode)
                 .sorted(Comparator.<Group>comparingInt(Group::startPriority).reversed())
                 .forEach(group -> {

@@ -52,7 +52,7 @@ public final class RequestManager {
 
         final PendingRequest<?> pendingRequest = pending.get(id);
 
-        if (pendingRequest == null || pendingRequest.future() == null || pendingRequest.future().isDone()) {
+        if (pendingRequest == null || pendingRequest.future().isDone()) {
             return false;
         }
 

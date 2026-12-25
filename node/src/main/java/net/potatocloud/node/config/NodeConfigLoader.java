@@ -23,8 +23,4 @@ public final class NodeConfigLoader {
         NodeConfigPatcher.apply(configPath);
         return JacksonUtils.YAML_MAPPER.readValue(configPath.toFile(), NodeConfig.class);
     }
-
-    public NodeConfig reload() {
-        return load();
-    }
 }

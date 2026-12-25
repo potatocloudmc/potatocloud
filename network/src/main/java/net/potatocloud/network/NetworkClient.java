@@ -5,7 +5,6 @@ import net.potatocloud.network.request.RequestPacket;
 import net.potatocloud.network.request.ResponsePacket;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 public interface NetworkClient extends NetworkComponent {
 

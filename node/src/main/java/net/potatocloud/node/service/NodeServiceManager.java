@@ -329,16 +329,9 @@ public final class NodeServiceManager implements ServiceManager {
                 runtime.stop(service);
             }
 
-            services.remove(service.name().toLowerCase());
-
-            if (screenManager.current() != null && screenManager.current().name().equals(service.name())) {
-                screenManager.open(Screen.NODE_SCREEN_NAME);
-            }
-
-            screenManager.unregister(service.name());
-
-        server.broadcast().connectors().send(new ServiceRemovePacket(service.name(), service.host(), service.port()));
-        clusterManager.broadcast(new ServiceRemovePacket(service.name(), service.host(), service.port()));
+            removeService(service);
+            server.broadcast().connectors().send(new ServiceRemovePacket(service.name(), service.host(), service.port()));
+            clusterManager.broadcast(new ServiceRemovePacket(service.name(), service.host(), service.port()));
             eventBus.publish(new ServiceStoppedEvent(service.name()));
 
             synchronized (service) {
