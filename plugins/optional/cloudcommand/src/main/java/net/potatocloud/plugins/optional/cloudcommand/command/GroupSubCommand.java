@@ -180,8 +180,8 @@ public class GroupSubCommand {
                         player.sendMessage(messages.get("group.edit.jvmflag.add").replaceText(text -> text.match("%%flag%%").replacement(value)));
                         return;
                     }
-                    case "minonlinecount" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
-                    case "maxonlinecount" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
+                    case "minservices" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
+                    case "maxservices" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
                     case "maxplayers" -> group.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
                     case "maxmemory" -> group.maxMemory(InputValidator.checkMaxMemory(InputValidator.parseInt(value)));
                     case "fallback" -> group.fallback(InputValidator.parseBoolean(value));
@@ -219,7 +219,7 @@ public class GroupSubCommand {
         }
 
         if (sub.equals("edit") && args.length == 4) {
-            return List.of("minOnlineCount", "maxOnlineCount", "maxPlayers", "maxMemory", "fallback", "maintenance", "startPercentage", "startPriority", "addTemplate", "removeTemplate", "addJvmFlag")
+            return List.of("minServices", "maxServices", "maxPlayers", "maxMemory", "fallback", "maintenance", "startPercentage", "startPriority", "addTemplate", "removeTemplate", "addJvmFlag")
                     .stream()
                     .filter(key -> key.startsWith(args[3].toLowerCase()))
                     .toList();

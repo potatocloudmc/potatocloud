@@ -1,5 +1,6 @@
 package net.potatocloud.node.group.config;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import net.potatocloud.api.cluster.ClusterNode;
@@ -20,8 +21,8 @@ public record GroupConfig(
         @JsonProperty("jvm-flags") Set<String> jvmFlags,
         @JsonProperty("max-players") int maxPlayers,
         @JsonProperty("max-memory") int maxMemory,
-        @JsonProperty("min-online-count") int minOnlineCount,
-        @JsonProperty("max-online-count") int maxOnlineCount,
+        @JsonProperty("min-services") @JsonAlias("min-online-count") int minServices,
+        @JsonProperty("max-services") @JsonAlias("max-online-count") int maxServices,
         @JsonProperty("static") boolean isStatic,
         boolean fallback,
         boolean maintenance,
@@ -78,8 +79,8 @@ public record GroupConfig(
                 jvmFlags != null ? jvmFlags : new HashSet<>(),
                 maxPlayers,
                 maxMemory,
-                minOnlineCount,
-                maxOnlineCount,
+                minServices,
+                maxServices,
                 isStatic,
                 fallback,
                 maintenance,

@@ -78,8 +78,8 @@ public class GroupCommand extends Command {
                     logger.info("&8» &7Templates: &a" + group.templates().stream()
                             .map(Template::name)
                             .collect(Collectors.joining(", ")));
-                    logger.info("&8» &7Min Online Count: &a" + group.minServices());
-                    logger.info("&8» &7Max Online Count: &a" + group.maxServices());
+                    logger.info("&8» &7Min Services: &a" + group.minServices());
+                    logger.info("&8» &7Max Services: &a" + group.maxServices());
                     logger.info("&8» &7Online Players: &a" + group.players().size());
                     logger.info("&8» &7Max Players: &a" + group.maxPlayers());
                     logger.info("&8» &7Max Memory: &a" + group.maxMemory() + "MB");
@@ -196,8 +196,8 @@ public class GroupCommand extends Command {
                             "addTemplate",
                             "removeTemplate",
                             "addJvmFlag",
-                            "minOnlineCount",
-                            "maxOnlineCount",
+                            "minServices",
+                            "maxServices",
                             "maxPlayers",
                             "maxMemory",
                             "fallback",
@@ -244,8 +244,8 @@ public class GroupCommand extends Command {
                                 logger.info("Added JVM flag &a" + value + " &7to group &a" + groupName);
                                 return;
                             }
-                            case "minonlinecount" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
-                            case "maxonlinecount" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
+                            case "minservices" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
+                            case "maxservices" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
                             case "maxplayers" -> group.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
                             case "maxmemory" -> group.maxMemory(InputValidator.checkMaxMemory(InputValidator.parseInt(value)));
                             case "fallback" -> group.fallback(InputValidator.parseBoolean(value));

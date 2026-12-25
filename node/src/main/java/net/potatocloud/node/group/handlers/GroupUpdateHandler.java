@@ -39,8 +39,8 @@ public final class GroupUpdateHandler implements PacketHandler<GroupUpdatePacket
                 groupImpl.platform(packet.platformName(), packet.platformVersionName());
             }
             group.javaCommand(packet.javaCommand());
-            group.minServices(packet.minOnlineCount());
-            group.maxServices(packet.maxOnlineCount());
+            group.minServices(packet.minServices());
+            group.maxServices(packet.maxServices());
             group.maxPlayers(packet.maxPlayers());
             group.maxMemory(packet.maxMemory());
             group.fallback(packet.fallback());

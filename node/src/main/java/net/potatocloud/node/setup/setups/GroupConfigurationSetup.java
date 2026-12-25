@@ -61,7 +61,7 @@ public class GroupConfigurationSetup extends Setup {
                         .orElseGet(() -> AnswerResult.error("This version does not exist for the selected platform")))
                 .add();
 
-        number("min_online_count", "How many services of this group should always be online?")
+        number("min_services", "How many services of this group should always be online?")
                 .defaultAnswer("1")
                 .customValidator(input -> {
                     InputValidator.checkMinServices(Integer.parseInt(input), Integer.MAX_VALUE);
@@ -69,10 +69,10 @@ public class GroupConfigurationSetup extends Setup {
                 })
                 .add();
 
-        number("max_online_count", "What is the maximum number of online services in this group?")
+        number("max_services", "What is the maximum number of online services in this group?")
                 .defaultAnswer("1")
                 .customValidator(input -> {
-                    InputValidator.checkMaxServices(Integer.parseInt(input), Integer.parseInt(answers.get("min_online_count")));
+                    InputValidator.checkMaxServices(Integer.parseInt(input), Integer.parseInt(answers.get("min_services")));
                     return AnswerResult.success();
                 })
                 .add();
@@ -136,8 +136,8 @@ public class GroupConfigurationSetup extends Setup {
                 .node(nodeName)
                 .platform(answers.get("platform"))
                 .platformVersion(answers.get("platform_version"))
-                .minServices(Integer.parseInt(answers.get("min_online_count")))
-                .maxServices(Integer.parseInt(answers.get("max_online_count")))
+                .minServices(Integer.parseInt(answers.get("min_services")))
+                .maxServices(Integer.parseInt(answers.get("max_services")))
                 .maxPlayers(Integer.parseInt(answers.get("max_players")))
                 .maxMemory(Integer.parseInt(answers.get("max_memory")))
                 .fallback(Boolean.parseBoolean(answers.getOrDefault("fallback", "false")))

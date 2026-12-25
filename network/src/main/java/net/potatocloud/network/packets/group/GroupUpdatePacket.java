@@ -21,8 +21,8 @@ public record GroupUpdatePacket(
         Set<String> customJvmFlags,
         int maxPlayers,
         int maxMemory,
-        int minOnlineCount,
-        int maxOnlineCount,
+        int minServices,
+        int maxServices,
         boolean fallback,
         boolean maintenance,
         int startPriority,
@@ -64,8 +64,8 @@ public record GroupUpdatePacket(
             buf.write(packet.customJvmFlags(), CollectionSerializers.set(String.class));
             buf.writeVarInt(packet.maxPlayers());
             buf.writeVarInt(packet.maxMemory());
-            buf.writeVarInt(packet.minOnlineCount());
-            buf.writeVarInt(packet.maxOnlineCount());
+            buf.writeVarInt(packet.minServices());
+            buf.writeVarInt(packet.maxServices());
             buf.writeBoolean(packet.fallback());
             buf.writeBoolean(packet.maintenance());
             buf.writeInt(packet.startPriority());
