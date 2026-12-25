@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @CommandInfo(name = "platform", description = "Manage platforms", aliases = {"platforms"})
-public class PlatformCommand extends Command {
+public final class PlatformCommand extends Command {
 
     public PlatformCommand(Logger logger, PlatformManager platformManager) {
         final Node node = Node.instance();
@@ -165,8 +165,6 @@ public class PlatformCommand extends Command {
                     }
 
                     final Platform platform = ctx.get("platform");
-
-                    logger.info(String.valueOf(platform.versions().size()));
 
                     return platform.versions()
                             .stream()
