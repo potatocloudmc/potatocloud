@@ -8,6 +8,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.potatocloud.api.CloudAPI;
 import net.potatocloud.api.event.events.player.CloudPlayerDisconnectEvent;
 import net.potatocloud.api.event.events.player.CloudPlayerJoinEvent;
+import net.potatocloud.api.event.events.player.CloudPlayerSwitchServiceEvent;
 import net.potatocloud.api.player.impl.CloudPlayerImpl;
 import net.potatocloud.connector.ConnectorAPI;
 import net.potatocloud.connector.player.CloudPlayerManagerImpl;
@@ -52,8 +53,14 @@ public final class CloudPlayerListener {
     public void onServerConnected(ServerConnectedEvent event) {
         api.playerManager().find(event.getPlayer().getUniqueId()).ifPresent(player -> {
             if (player instanceof CloudPlayerImpl playerImpl) {
-                playerImpl.serviceName(event.getServer().getServerInfo().getName());
+                final String previousServiceName = event.getPreviousServer().map(server -> server.getServerInfo().getName()).orElse(null);
+                final String newServiceName = event.getServer().getServerInfo().getName();
+                playerImpl.serviceName(newServiceName);
                 api.playerManager().update(player);
+
+                if (!newServiceName.equals(previousServiceName)) {
+                    api.eventBus().publish(new CloudPlayerSwitchServiceEvent(player.uniqueId(), player.username(), previousServiceName, newServiceName));
+                }
             }
         });
     }

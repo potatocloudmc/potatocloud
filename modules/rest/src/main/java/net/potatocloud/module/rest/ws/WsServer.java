@@ -141,7 +141,7 @@ public final class WsServer {
             case "group_created", "group_updated", "group_deleted" -> Scope.GROUP_READ;
             case "service_starting", "service_started", "service_stopping", "service_stopped" -> Scope.SERVICE_READ;
             case "platform_created", "platform_updated", "platform_deleted" -> Scope.PLATFORM_READ;
-            case "player_join", "player_disconnect" -> Scope.PLAYER_READ;
+            case "player_join", "player_switch_service", "player_disconnect" -> Scope.PLAYER_READ;
             case "node_joined", "node_left" -> Scope.NODE_READ;
             case "property_changed" -> Scope.PROPERTY_READ;
             default -> null;

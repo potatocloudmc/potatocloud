@@ -12,6 +12,7 @@ import net.potatocloud.api.event.events.platform.PlatformDeletedEvent;
 import net.potatocloud.api.event.events.platform.PlatformUpdatedEvent;
 import net.potatocloud.api.event.events.player.CloudPlayerDisconnectEvent;
 import net.potatocloud.api.event.events.player.CloudPlayerJoinEvent;
+import net.potatocloud.api.event.events.player.CloudPlayerSwitchServiceEvent;
 import net.potatocloud.api.event.events.property.PropertyChangedEvent;
 import net.potatocloud.api.event.events.service.ServiceStartedEvent;
 import net.potatocloud.api.event.events.service.ServiceStartingEvent;
@@ -37,6 +38,7 @@ public final class WsEvents {
     private final EventHandler<PlatformDeletedEvent> platformDeleted = event -> send("platform_deleted", event);
 
     private final EventHandler<CloudPlayerJoinEvent> playerJoin = event -> send("player_join", event);
+    private final EventHandler<CloudPlayerSwitchServiceEvent> playerSwitchService = event -> send("player_switch_service", event);
     private final EventHandler<CloudPlayerDisconnectEvent> playerDisconnect = event -> send("player_disconnect", event);
 
     private final EventHandler<ClusterNodeJoinedEvent> nodeJoined = event -> send("node_joined", event);
@@ -64,6 +66,7 @@ public final class WsEvents {
         eventBus.subscribe(PlatformDeletedEvent.class, platformDeleted);
 
         eventBus.subscribe(CloudPlayerJoinEvent.class, playerJoin);
+        eventBus.subscribe(CloudPlayerSwitchServiceEvent.class, playerSwitchService);
         eventBus.subscribe(CloudPlayerDisconnectEvent.class, playerDisconnect);
 
         eventBus.subscribe(ClusterNodeJoinedEvent.class, nodeJoined);
@@ -87,6 +90,7 @@ public final class WsEvents {
         eventBus.unsubscribe(PlatformDeletedEvent.class, platformDeleted);
 
         eventBus.unsubscribe(CloudPlayerJoinEvent.class, playerJoin);
+        eventBus.unsubscribe(CloudPlayerSwitchServiceEvent.class, playerSwitchService);
         eventBus.unsubscribe(CloudPlayerDisconnectEvent.class, playerDisconnect);
 
         eventBus.unsubscribe(ClusterNodeJoinedEvent.class, nodeJoined);
