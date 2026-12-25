@@ -14,20 +14,23 @@ public class CloudPlayerImpl implements CloudPlayer {
 
     private final String username;
     private final UUID uniqueId;
+    private final int protocolVersion;
     private String proxyName;
     private String serviceName;
     private final Map<PropertyKey<?>, Object> properties;
 
-    public CloudPlayerImpl(String username, UUID uniqueId, String proxyName) {
+    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, String proxyName) {
         this.username = username;
         this.uniqueId = uniqueId;
+        this.protocolVersion = protocolVersion;
         this.proxyName = proxyName;
         this.properties = new HashMap<>();
     }
 
-    public CloudPlayerImpl(String username, UUID uniqueId, String proxyName, String serviceName, Map<PropertyKey<?>, Object> properties) {
+    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, String proxyName, String serviceName, Map<PropertyKey<?>, Object> properties) {
         this.username = username;
         this.uniqueId = uniqueId;
+        this.protocolVersion = protocolVersion;
         this.proxyName = proxyName;
         this.serviceName = serviceName;
         this.properties = properties;
@@ -41,6 +44,11 @@ public class CloudPlayerImpl implements CloudPlayer {
     @Override
     public String username() {
         return username;
+    }
+
+    @Override
+    public int protocolVersion() {
+        return protocolVersion;
     }
 
     @Override

@@ -26,6 +26,13 @@ public interface CloudPlayer extends PropertyHolder {
     String username();
 
     /**
+     * Gets the Minecraft protocol version used by the client for this session.
+     *
+     * @return the client protocol version number
+     */
+    int protocolVersion();
+
+    /**
      * Gets the connected proxy of the player.
      *
      * @return the connected proxy of the player

@@ -30,7 +30,12 @@ public final class CloudPlayerListener {
         connector.currentService().ifPresent(service -> {
             final CloudPlayerManagerImpl playerManager = (CloudPlayerManagerImpl) api.playerManager();
 
-            playerManager.registerPlayer(new CloudPlayerImpl(event.getPlayer().getUsername(), event.getPlayer().getUniqueId(), service.name()));
+            playerManager.registerPlayer(new CloudPlayerImpl(
+                    event.getPlayer().getUsername(),
+                    event.getPlayer().getUniqueId(),
+                    event.getPlayer().getProtocolVersion().getProtocol(),
+                    service.name()
+            ));
 
             api.eventBus().publish(new CloudPlayerJoinEvent(event.getPlayer().getUniqueId(), event.getPlayer().getUsername()));
         });
