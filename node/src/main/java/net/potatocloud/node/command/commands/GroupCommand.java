@@ -252,7 +252,10 @@ public class GroupCommand extends Command {
                             case "startpercentage" -> group.startPercentage(Integer.parseInt(value));
                             case "startpriority" -> group.startPriority(Integer.parseInt(value));
 
-                            default -> sendHelp();
+                            default -> {
+                                sendHelp();
+                                return;
+                            }
                         }
                     } catch (Exception e) {
                         logger.info("&cInvalid value &a" + value + " &cfor key &a" + key);

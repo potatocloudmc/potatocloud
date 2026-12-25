@@ -93,6 +93,7 @@ public class ServiceCommand extends Command {
                             service.maxPlayers(Integer.parseInt(value));
                         } else {
                             sendHelp();
+                            return;
                         }
                     } catch (Exception e) {
                         logger.info("&cInvalid value &a" + value + " &cfor key &a" + key);
