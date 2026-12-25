@@ -13,6 +13,7 @@ build/
 .settings/
 .apt_generated
 .factorypath
+bin/
 run/
 logs/
 *.log
