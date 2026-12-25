@@ -3,11 +3,13 @@ package net.potatocloud.node.command.commands;
 import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.player.CloudPlayer;
 import net.potatocloud.api.player.CloudPlayerManager;
+import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.service.Service;
 import net.potatocloud.node.command.ArgumentType;
 import net.potatocloud.node.command.Command;
 import net.potatocloud.node.command.CommandInfo;
 
+import java.util.Map;
 import java.util.Set;
 
 @CommandInfo(name = "player", description = "Manage online players", aliases = {"players", "cloudplayer"})
@@ -47,6 +49,24 @@ public class PlayerCommand extends Command {
                         playerManager.kick(player, reason);
                     }
                     logger.info("Kicked player &a" + player.username());
+                });
+
+        sub("info", "Show details of a player")
+                .argument(ArgumentType.Player("player"))
+                .executes(ctx -> {
+                    final CloudPlayer player = ctx.get("player");
+
+                    logger.info("&7Info for player &a" + player.username() + "&8:");
+                    logger.info("&8» &7UUID: &a" + player.uniqueId());
+                    logger.info("&8» &7Proxy: &a" + player.proxy().name());
+                    logger.info("&8» &7Server: &a" + player.service().map(Service::name).orElse("none"));
+                    logger.info("&8» &7Protocol Version: &a" + player.protocolVersion());
+
+                    final Map<PropertyKey<?>, Object> properties = player.properties();
+                    if (!properties.isEmpty()) {
+                        logger.info("&7Properties&8:");
+                        properties.forEach((key, value) -> logger.info("&8» &a" + key.name() + " &7- " + value));
+                    }
                 });
 
         sub("list", "List online players")
