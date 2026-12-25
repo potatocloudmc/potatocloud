@@ -5,6 +5,7 @@ import net.potatocloud.api.event.EventBus;
 import net.potatocloud.api.event.events.property.PropertyChangedEvent;
 import net.potatocloud.api.group.Group;
 import net.potatocloud.api.group.GroupManager;
+import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.property.DefaultProperties;
 import net.potatocloud.node.config.NodeConfig;
 import net.potatocloud.node.service.NodeServiceManager;
@@ -17,7 +18,9 @@ import net.potatocloud.node.service.start.rule.MaxStartingRule;
 import net.potatocloud.node.service.start.rule.ServiceStartRule;
 
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -25,22 +28,26 @@ import java.util.concurrent.TimeUnit;
 public final class ServiceStartScheduler {
 
     private final NodeConfig config;
+    private final Logger logger;
 
     private final GroupManager groupManager;
     private final NodeServiceManager serviceManager;
 
     private final List<ServiceStartRule> rules;
     private final List<ServiceStartCondition> conditions;
+    private final Set<String> failedGroups = new HashSet<>();
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(Thread.ofVirtual().factory());
 
     public ServiceStartScheduler(
             NodeConfig config,
+            Logger logger,
             GroupManager groupManager,
             NodeServiceManager serviceManager,
             EventBus eventBus
     ) {
         this.config = config;
+        this.logger = logger;
         this.groupManager = groupManager;
         this.serviceManager = serviceManager;
 
@@ -88,8 +95,15 @@ public final class ServiceStartScheduler {
                 .filter(this::isLocalNode)
                 .sorted(Comparator.<Group>comparingInt(Group::startPriority).reversed())
                 .forEach(group -> {
-                    if (rules.stream().allMatch(rule -> rule.allows(group)) && conditions.stream().anyMatch(condition -> condition.shouldStart(group))) {
-                        serviceManager.start(group);
+                    try {
+                        if (rules.stream().allMatch(rule -> rule.allows(group)) && conditions.stream().anyMatch(condition -> condition.shouldStart(group))) {
+                            serviceManager.start(group);
+                            failedGroups.remove(group.name());
+                        }
+                    } catch (Exception e) {
+                        if (failedGroups.add(group.name())) {
+                            logger.error("Failed to start service of group &a" + group.name() + "&8: &c" + e.getMessage());
+                        }
                     }
                 });
     }

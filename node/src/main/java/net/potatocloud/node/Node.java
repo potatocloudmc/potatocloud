@@ -135,7 +135,7 @@ public final class Node extends CloudAPI {
                 config, logger, server, eventBus, groupManager, screenManager, templateManager, downloadManager, cacheManager, this.clusterManager
         );
 
-        this.serviceStartScheduler = new ServiceStartScheduler(config, groupManager, serviceManager, eventBus);
+        this.serviceStartScheduler = new ServiceStartScheduler(config, logger, groupManager, serviceManager, eventBus);
     }
 
     void start() {
