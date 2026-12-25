@@ -13,6 +13,7 @@ import net.potatocloud.connector.ConnectorAPI;
 import net.potatocloud.connector.player.CloudPlayerManagerImpl;
 import net.potatocloud.connector.utils.ServiceConnector;
 
+import java.time.Instant;
 import java.util.UUID;
 
 public final class CloudPlayerListener {
@@ -34,6 +35,7 @@ public final class CloudPlayerListener {
                     event.getPlayer().getUsername(),
                     event.getPlayer().getUniqueId(),
                     event.getPlayer().getProtocolVersion().getProtocol(),
+                    Instant.now(),
                     service.name()
             ));
 

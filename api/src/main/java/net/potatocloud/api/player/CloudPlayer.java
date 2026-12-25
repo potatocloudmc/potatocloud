@@ -3,6 +3,7 @@ package net.potatocloud.api.player;
 import net.potatocloud.api.property.PropertyHolder;
 import net.potatocloud.api.service.Service;
 
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -26,11 +27,19 @@ public interface CloudPlayer extends PropertyHolder {
     String username();
 
     /**
-     * Gets the Minecraft protocol version used by the client for this session.
+     * Gets the player's Minecraft protocol version.
      *
-     * @return the client protocol version number
+     * @return the protocol version
      */
     int protocolVersion();
+
+    /**
+     * Gets the time the player joined the network.
+     * Switching servers does not change this time.
+     *
+     * @return the time the player joined the network
+     */
+    Instant joinedAt();
 
     /**
      * Gets the connected proxy of the player.

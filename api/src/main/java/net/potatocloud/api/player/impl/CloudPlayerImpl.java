@@ -5,6 +5,7 @@ import net.potatocloud.api.player.CloudPlayer;
 import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.service.Service;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -15,22 +16,25 @@ public class CloudPlayerImpl implements CloudPlayer {
     private final String username;
     private final UUID uniqueId;
     private final int protocolVersion;
+    private final Instant joinedAt;
     private String proxyName;
     private String serviceName;
     private final Map<PropertyKey<?>, Object> properties;
 
-    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, String proxyName) {
+    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, Instant joinedAt, String proxyName) {
         this.username = username;
         this.uniqueId = uniqueId;
         this.protocolVersion = protocolVersion;
+        this.joinedAt = joinedAt;
         this.proxyName = proxyName;
         this.properties = new HashMap<>();
     }
 
-    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, String proxyName, String serviceName, Map<PropertyKey<?>, Object> properties) {
+    public CloudPlayerImpl(String username, UUID uniqueId, int protocolVersion, Instant joinedAt, String proxyName, String serviceName, Map<PropertyKey<?>, Object> properties) {
         this.username = username;
         this.uniqueId = uniqueId;
         this.protocolVersion = protocolVersion;
+        this.joinedAt = joinedAt;
         this.proxyName = proxyName;
         this.serviceName = serviceName;
         this.properties = properties;
@@ -49,6 +53,11 @@ public class CloudPlayerImpl implements CloudPlayer {
     @Override
     public int protocolVersion() {
         return protocolVersion;
+    }
+
+    @Override
+    public Instant joinedAt() {
+        return joinedAt;
     }
 
     @Override

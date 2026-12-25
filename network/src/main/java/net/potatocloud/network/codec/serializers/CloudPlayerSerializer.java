@@ -7,6 +7,7 @@ import net.potatocloud.network.codec.CollectionSerializers;
 import net.potatocloud.network.codec.PacketBuffer;
 import net.potatocloud.network.codec.TypeSerializer;
 
+import java.time.Instant;
 import java.util.UUID;
 
 public final class CloudPlayerSerializer implements TypeSerializer<CloudPlayer> {
@@ -16,6 +17,7 @@ public final class CloudPlayerSerializer implements TypeSerializer<CloudPlayer> 
         buffer.writeString(player.username());
         buffer.write(player.uniqueId(), UUID.class);
         buffer.writeInt(player.protocolVersion());
+        buffer.write(player.joinedAt(), Instant.class);
         buffer.writeString(player.proxy().name());
         buffer.writeString(player.service().map(Service::name).orElse(null));
         buffer.write(player.properties(), CollectionSerializers.propertyMap());
@@ -27,6 +29,7 @@ public final class CloudPlayerSerializer implements TypeSerializer<CloudPlayer> 
                 buffer.readString(),
                 buffer.read(UUID.class),
                 buffer.readInt(),
+                buffer.read(Instant.class),
                 buffer.readString(),
                 buffer.readString(),
                 buffer.read(CollectionSerializers.propertyMap())

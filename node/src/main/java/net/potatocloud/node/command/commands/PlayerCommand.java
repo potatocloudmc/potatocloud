@@ -5,10 +5,13 @@ import net.potatocloud.api.player.CloudPlayer;
 import net.potatocloud.api.player.CloudPlayerManager;
 import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.service.Service;
+import net.potatocloud.api.utils.TimeFormatter;
 import net.potatocloud.node.command.ArgumentType;
 import net.potatocloud.node.command.Command;
 import net.potatocloud.node.command.CommandInfo;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Set;
 
@@ -61,6 +64,8 @@ public class PlayerCommand extends Command {
                     logger.info("&8» &7Proxy: &a" + player.proxy().name());
                     logger.info("&8» &7Server: &a" + player.service().map(Service::name).orElse("none"));
                     logger.info("&8» &7Protocol Version: &a" + player.protocolVersion());
+                    logger.info("&8» &7Online Time: &a" + TimeFormatter.formatAsDuration(Duration.between(player.joinedAt(), Instant.now()).toMillis()));
+                    logger.info("&8» &7Joined At: &a" + TimeFormatter.formatAsDateAndTime(player.joinedAt().toEpochMilli()));
 
                     final Map<PropertyKey<?>, Object> properties = player.properties();
                     if (!properties.isEmpty()) {

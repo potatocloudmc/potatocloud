@@ -541,6 +541,7 @@ components:
         uniqueId: { type: string, format: uuid }
         username: { type: string }
         protocolVersion: { type: integer, format: int32 }
+        joinedAt: { type: string, format: date-time }
         proxy: { type: string }
         service: { type: string }
         properties: { $ref: "#/components/schemas/Properties" }
