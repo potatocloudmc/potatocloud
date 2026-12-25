@@ -6,10 +6,11 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.labymod.serverapi.server.velocity.LabyModProtocolService;
+import net.potatocloud.api.CloudAPI;
+import net.potatocloud.api.group.Group;
 import net.potatocloud.common.config.Config;
 import net.potatocloud.common.config.yaml.YamlConfig;
 import net.potatocloud.plugins.optional.proxy.commands.ProxyCommand;
-import net.potatocloud.plugins.optional.proxy.maintenance.LoginListener;
 import net.potatocloud.plugins.optional.proxy.motd.ProxyPingListener;
 import net.potatocloud.plugins.optional.proxy.tablist.TablistBannerHandler;
 import net.potatocloud.plugins.optional.proxy.tablist.TablistHandler;
@@ -17,7 +18,6 @@ import net.potatocloud.plugins.shared.MessagesConfig;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
-import java.util.List;
 
 public class ProxyPlugin {
 
@@ -55,8 +55,6 @@ public class ProxyPlugin {
             eventManager.register(this, new TablistBannerHandler(config));
         }
 
-        eventManager.register(this, new LoginListener(this, config, messagesConfig));
-
         server.getCommandManager().register(server.getCommandManager().metaBuilder("proxy")
                 .aliases(this.commandAliases()).build(), new ProxyCommand(this, config, messagesConfig));
     }
@@ -66,29 +64,16 @@ public class ProxyPlugin {
     }
 
     public boolean isMaintenance() {
-        return config.get("maintenance").asBoolean();
-    }
-
-    public List<String> getWhitelist() {
-        return config.get("whitelist").asStringList();
-    }
-
-    public void setWhitelist(List<String> whitelist) {
-        config.set("whitelist", whitelist);
-        config.save();
+        return CloudAPI.instance().serviceManager().current()
+                .map(service -> service.group().maintenance())
+                .orElse(false);
     }
 
     public void setMaintenance(boolean maintenance) {
-        config.set("maintenance", maintenance);
-        config.save();
-
-        if (!maintenance) {
-            return;
-        }
-
-        final String bypassPermission = config.get("maintenance-bypass-permission").asString();
-        server.getAllPlayers().stream()
-                .filter(player -> !getWhitelist().contains(player.getUsername()) && !player.hasPermission(bypassPermission))
-                .forEach(player -> player.disconnect(messagesConfig.get("notWhitelist", false)));
+        CloudAPI.instance().serviceManager().current().ifPresent(service -> {
+            final Group group = service.group();
+            group.maintenance(maintenance);
+            CloudAPI.instance().groupManager().update(group);
+        });
     }
 }

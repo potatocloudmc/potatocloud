@@ -1,23 +1,11 @@
 prefix: "<dark_gray>» <gradient:#55FF55:#DAF3DA>potatocloud</gradient> <dark_gray>• <reset>"
-notWhitelist: "You are not whitelisted on this server"
 no-permission: "<red>You do not have enough permissions for this command"
 
 help:
   toggle: "<dark_gray> » <green>/proxy toggle <dark_gray>- <gray>Toggle maintenance mode"
-  list: "<dark_gray> » <green>/proxy list <dark_gray>- <gray>Show whitelisted players"
   reload: "<dark_gray> » <green>/proxy reload <dark_gray>- <gray>Reload config"
-  whitelist: "<dark_gray> » <green>/proxy whitelist <dark_gray>[<green>add<dark_gray>, <green>remove<dark_gray>] [<green>Name<dark_gray>] <gray>- Add or remove a player from whitelist"
 
 now_maintenance: "<gray>The maintenance mode is now <green>enabled"
 now_not_maintenance: "<gray>The maintenance mode is now <red>disabled"
 
-info_text: "<gray>Following players are whitelisted:"
-info_key: "<dark_gray>» <green>%name%"
-
 reload: "<gray>The config got reloaded"
-
-whitelist:
-  already: "<red>This player is already on the whitelist"
-  not: "<red>This player is not on the whitelist"
-  added: "<gray>The player <green>%name% <gray>is now whitelisted"
-  removed: "<gray>The player <green>%name% <gray>was removed from the whitelist"

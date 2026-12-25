@@ -10,6 +10,7 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import com.velocitypowered.api.proxy.server.ServerInfo;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.potatocloud.api.event.events.group.GroupUpdatedEvent;
 import net.potatocloud.api.service.Service;
 import net.potatocloud.connector.ConnectorAPI;
 import net.potatocloud.connector.event.ConnectPlayerWithServiceEvent;
@@ -55,6 +56,10 @@ public final class VelocityPlugin {
         api.client().on(ServiceStartedPacket.class, ctx ->
                 api.serviceManager().find(ctx.packet().serviceName()).ifPresent(this::registerServer));
 
+        api.eventBus().subscribe(GroupUpdatedEvent.class, _ -> connector.currentService()
+                .filter(service -> service.group().maintenance())
+                .ifPresent(_ -> kickPlayers()));
+
         api.eventBus().subscribe(ConnectPlayerWithServiceEvent.class, connectEvent ->
                 connectPlayer(connectEvent.playerUsername(), connectEvent.serviceName()));
 
@@ -67,6 +72,12 @@ public final class VelocityPlugin {
 
         api.client().on(ServiceRemovePacket.class, ctx ->
                 server.unregisterServer(new ServerInfo(ctx.packet().serviceName(), new InetSocketAddress(ctx.packet().serviceHost(), ctx.packet().servicePort()))));
+    }
+
+    private void kickPlayers() {
+        server.getAllPlayers().stream()
+                .filter(player -> !player.hasPermission(ServiceConnector.MAINTENANCE_BYPASS_PERMISSION))
+                .forEach(player -> player.disconnect(MiniMessage.miniMessage().deserialize("<red>" + ServiceConnector.MAINTENANCE_MESSAGE)));
     }
 
     private void registerServer(Service service) {

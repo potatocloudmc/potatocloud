@@ -37,6 +37,7 @@ public final class FallbackListener {
                 .filter(service -> !service.name().equalsIgnoreCase(kickedServiceName))
                 .filter(Service::running)
                 .filter(service -> !service.full())
+                .filter(service -> !service.group().maintenance())
                 .min(Comparator.comparingInt(Service::playerCount));
 
         if (fallback.isEmpty()) {

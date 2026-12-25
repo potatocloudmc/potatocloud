@@ -48,13 +48,6 @@ public class ProxyCommand implements SimpleCommand {
                             ? messages.get("now_maintenance")
                             : messages.get("now_not_maintenance"));
                 }
-                case "list", "info" -> {
-                    player.sendMessage(messages.get("info_text"));
-                    plugin.getWhitelist().forEach(name -> {
-                        player.sendMessage(messages.get("info_key")
-                                .replaceText(text -> text.match("%name%").replacement(name)));
-                    });
-                }
                 case "reload" -> {
                     config.reload();
                     player.sendMessage(messages.get("reload"));
@@ -64,52 +57,12 @@ public class ProxyCommand implements SimpleCommand {
             return;
         }
 
-        if (args.length == 3) {
-            if (!args[0].equalsIgnoreCase("whitelist")) {
-                sendUsage(player);
-                return;
-            }
-
-            final List<String> whitelist = plugin.getWhitelist();
-            final String name = args[2];
-
-            if (args[1].equalsIgnoreCase("add")) {
-                if (whitelist.contains(name)) {
-                    player.sendMessage(messages.get("whitelist.already"));
-                    return;
-                }
-                whitelist.add(name);
-                plugin.setWhitelist(whitelist);
-                player.sendMessage(messages.get("whitelist.added")
-                        .replaceText(text -> text.match("%name%").replacement(name)));
-                return;
-            }
-
-            if (args[1].equalsIgnoreCase("remove")) {
-                if (!whitelist.contains(name)) {
-                    player.sendMessage(messages.get("whitelist.not")
-                            .replaceText(text -> text.match("%name%").replacement(name)));
-                    return;
-                }
-                whitelist.remove(name);
-                plugin.setWhitelist(whitelist);
-                player.sendMessage(messages.get("whitelist.removed")
-                        .replaceText(text -> text.match("%name%").replacement(name)));
-                return;
-            }
-
-            sendUsage(player);
-            return;
-        }
-
         sendUsage(player);
     }
 
     private void sendUsage(Player player) {
         player.sendMessage(messages.get("help.toggle"));
-        player.sendMessage(messages.get("help.list"));
         player.sendMessage(messages.get("help.reload"));
-        player.sendMessage(messages.get("help.whitelist"));
     }
 
     @Override
@@ -125,18 +78,8 @@ public class ProxyCommand implements SimpleCommand {
             return Collections.emptyList();
         }
 
-        if (args.length == 3) {
-            if (args[1].equalsIgnoreCase("remove")) {
-                return plugin.getWhitelist();
-            }
-        }
-
-        if (args.length == 2) {
-            return List.of("add", "remove");
-        }
-
         if (args.length == 0 || args.length == 1) {
-            return List.of("toggle", "list", "whitelist", "reload");
+            return List.of("toggle", "reload");
         }
 
         return Collections.emptyList();
