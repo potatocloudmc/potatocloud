@@ -1,5 +1,6 @@
 package net.potatocloud.node.command.commands;
 
+import net.potatocloud.api.group.Group;
 import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.platform.PlatformManager;
@@ -131,8 +132,15 @@ public final class PlatformCommand extends Command {
                         return;
                     }
 
+                    for (Group group : node.groupManager().groups()) {
+                        if (group.platform().name().equalsIgnoreCase(platform.name()) && group.platformVersion().name().equalsIgnoreCase(version.get().name())) {
+                            logger.info("&cVersion &a" + version.get().name() + " &cis used by group &a" + group.name());
+                            return;
+                        }
+                    }
+
                     final List<PlatformVersion> versions = new ArrayList<>(platform.versions());
-                    versions.remove(version);
+                    versions.remove(version.get());
                     platform.versions(versions);
                     platformManager.update(platform);
 
