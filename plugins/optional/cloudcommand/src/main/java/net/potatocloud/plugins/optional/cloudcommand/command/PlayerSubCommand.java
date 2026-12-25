@@ -83,13 +83,13 @@ public class PlayerSubCommand {
         if (sub.equalsIgnoreCase("connect")) {
             if (args.length == 3) {
                 return playerManager.players().stream().map(CloudPlayer::username).
-                        filter(input -> input.startsWith(args[2])).toList();
+                        filter(input -> input.toLowerCase().startsWith(args[2].toLowerCase())).toList();
             }
             if (args.length == 4) {
                 return CloudAPI.instance().serviceManager().services().stream()
                         .filter(service -> !service.group().platform().proxy())
                         .map(Service::name)
-                        .filter(name -> name.startsWith(args[3]))
+                        .filter(name -> name.toLowerCase().startsWith(args[3].toLowerCase()))
                         .toList();
             }
         }

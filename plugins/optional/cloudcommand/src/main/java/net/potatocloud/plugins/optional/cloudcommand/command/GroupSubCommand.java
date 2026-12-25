@@ -213,7 +213,7 @@ public class GroupSubCommand {
             if (args.length == 3) {
                 return groupManager.groups().stream()
                         .map(Group::name)
-                        .filter(name -> name.startsWith(args[2]))
+                        .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
                         .toList();
             }
         }
@@ -234,7 +234,7 @@ public class GroupSubCommand {
 
             if (args.length == 4) {
                 return groupManager.groups().stream()
-                        .map(Group::name).filter(name -> name.startsWith(args[3]))
+                        .map(Group::name).filter(name -> name.toLowerCase().startsWith(args[3].toLowerCase()))
                         .toList();
             }
 

@@ -28,7 +28,7 @@ public class ServiceArgument extends ArgumentType<Service> {
                 .services()
                 .stream()
                 .map(Service::name)
-                .filter(name -> name.startsWith(input))
+                .filter(name -> name.toLowerCase().startsWith(input.toLowerCase()))
                 .toList();
     }
 }

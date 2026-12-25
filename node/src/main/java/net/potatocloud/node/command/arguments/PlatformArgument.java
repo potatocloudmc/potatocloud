@@ -26,7 +26,7 @@ public class PlatformArgument extends ArgumentType<Platform> {
                 .platforms()
                 .stream()
                 .map(Platform::name)
-                .filter(name -> name.startsWith(input))
+                .filter(name -> name.toLowerCase().startsWith(input.toLowerCase()))
                 .toList();
     }
 }

@@ -31,7 +31,7 @@ public class ClusterNodeArgument extends ArgumentType<ClusterNode> {
         return Node.instance().clusterManager().nodes().stream()
                 .map(ClusterNode::name)
                 .filter(name -> !name.equals(local.name()))
-                .filter(name -> name.startsWith(input))
+                .filter(name -> name.toLowerCase().startsWith(input.toLowerCase()))
                 .toList();
     }
 }

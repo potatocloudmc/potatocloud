@@ -28,7 +28,7 @@ public class GroupArgument extends ArgumentType<Group> {
                 .groups()
                 .stream()
                 .map(Group::name)
-                .filter(name -> name.startsWith(input))
+                .filter(name -> name.toLowerCase().startsWith(input.toLowerCase()))
                 .toList();
     }
 }

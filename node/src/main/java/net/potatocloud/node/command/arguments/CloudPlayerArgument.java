@@ -29,7 +29,7 @@ public class CloudPlayerArgument extends ArgumentType<CloudPlayer> {
                 .players()
                 .stream()
                 .map(CloudPlayer::username)
-                .filter(name -> name.startsWith(input))
+                .filter(name -> name.toLowerCase().startsWith(input.toLowerCase()))
                 .toList();
     }
 }
