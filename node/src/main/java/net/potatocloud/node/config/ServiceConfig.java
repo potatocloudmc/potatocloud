@@ -9,7 +9,6 @@ public record ServiceConfig(
         @JsonProperty("auto-update-platforms") boolean autoUpdatePlatforms,
         @JsonProperty("max-services") int maxServices,
         @JsonProperty("max-starting-services") int maxStartingServices,
-        @JsonProperty("kill-timeout") int killTimeout,
-        @JsonProperty("memory-check-enabled") boolean memoryCheckEnabled
+        @JsonProperty("kill-timeout") int killTimeout
 ) {}
  

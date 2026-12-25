@@ -35,9 +35,6 @@ service:
   # Timeout in seconds before forcibly killing a service after normal stop attempt
   kill-timeout: 10
 
-  # Enables checking available system memory before starting new services
-  memory-check-enabled: false
-
 folders:
   groups: groups
   static: services/static
