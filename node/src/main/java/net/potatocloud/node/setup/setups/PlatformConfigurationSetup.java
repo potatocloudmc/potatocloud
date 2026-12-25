@@ -4,6 +4,7 @@ import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.platform.PlatformBase;
 import net.potatocloud.api.platform.PlatformManager;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.node.console.Console;
 import net.potatocloud.node.screen.ScreenManager;
 import net.potatocloud.node.setup.Setup;
@@ -28,9 +29,12 @@ public class PlatformConfigurationSetup extends Setup {
     @Override
     public void initQuestions() {
         text("name", "What is the name of the platform?")
-                .customValidator(input -> platformManager.exists(input)
-                        ? AnswerResult.error("A platform with the same name already exists")
-                        : AnswerResult.success())
+                .customValidator(input -> {
+                    InputValidator.checkName(input);
+                    return platformManager.exists(input)
+                            ? AnswerResult.error("A platform with the same name already exists")
+                            : AnswerResult.success();
+                })
                 .add();
 
         text("base", "What is the base of the platform?")

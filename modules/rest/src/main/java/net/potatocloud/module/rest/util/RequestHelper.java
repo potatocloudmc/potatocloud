@@ -19,10 +19,6 @@ public final class RequestHelper {
         }
     }
 
-    public static void requireName(String name) {
-        require(name != null && name.matches("[A-Za-z0-9_-]+"), "name can only contain letters, numbers, - and _");
-    }
-
     public static int intParam(Context ctx, String name, int fallback) {
         final String value = ctx.queryParam(name);
         if (value == null) {

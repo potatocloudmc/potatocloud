@@ -8,6 +8,7 @@ import net.potatocloud.api.property.DefaultProperties;
 import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.service.ServiceManager;
 import net.potatocloud.api.template.Template;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.common.PropertyUtil;
 import net.potatocloud.node.Node;
 import net.potatocloud.node.command.ArgumentType;
@@ -243,14 +244,14 @@ public class GroupCommand extends Command {
                                 logger.info("Added JVM flag &a" + value + " &7to group &a" + groupName);
                                 return;
                             }
-                            case "minonlinecount" -> group.minServices(Integer.parseInt(value));
-                            case "maxonlinecount" -> group.maxServices(Integer.parseInt(value));
-                            case "maxplayers" -> group.maxPlayers(Integer.parseInt(value));
-                            case "maxmemory" -> group.maxMemory(Integer.parseInt(value));
-                            case "fallback" -> group.fallback(Boolean.parseBoolean(value));
-                            case "maintenance" -> group.maintenance(Boolean.parseBoolean(value));
-                            case "startpercentage" -> group.startPercentage(Integer.parseInt(value));
-                            case "startpriority" -> group.startPriority(Integer.parseInt(value));
+                            case "minonlinecount" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
+                            case "maxonlinecount" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
+                            case "maxplayers" -> group.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
+                            case "maxmemory" -> group.maxMemory(InputValidator.checkMaxMemory(InputValidator.parseInt(value)));
+                            case "fallback" -> group.fallback(InputValidator.parseBoolean(value));
+                            case "maintenance" -> group.maintenance(InputValidator.parseBoolean(value));
+                            case "startpercentage" -> group.startPercentage(InputValidator.checkStartPercentage(InputValidator.parseInt(value)));
+                            case "startpriority" -> group.startPriority(InputValidator.parseInt(value));
 
                             default -> {
                                 sendHelp();
@@ -258,7 +259,7 @@ public class GroupCommand extends Command {
                             }
                         }
                     } catch (Exception e) {
-                        logger.info("&cInvalid value &a" + value + " &cfor key &a" + key);
+                        logger.info("&cInvalid value &a" + value + " &cfor key &a" + key + "&8: &7" + e.getMessage());
                         return;
                     }
 

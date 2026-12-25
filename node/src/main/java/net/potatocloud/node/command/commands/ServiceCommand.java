@@ -9,6 +9,7 @@ import net.potatocloud.api.service.ServiceState;
 import net.potatocloud.api.template.Template;
 import net.potatocloud.api.template.TemplateCopyOptions;
 import net.potatocloud.api.utils.TimeFormatter;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.common.PropertyUtil;
 import net.potatocloud.node.command.ArgumentType;
 import net.potatocloud.node.command.Command;
@@ -90,13 +91,13 @@ public class ServiceCommand extends Command {
 
                     try {
                         if (key.equals("maxplayers")) {
-                            service.maxPlayers(Integer.parseInt(value));
+                            service.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
                         } else {
                             sendHelp();
                             return;
                         }
                     } catch (Exception e) {
-                        logger.info("&cInvalid value &a" + value + " &cfor key &a" + key);
+                        logger.info("&cInvalid value &a" + value + " &cfor key &a" + key + "&8: &7" + e.getMessage());
                         return;
                     }
 

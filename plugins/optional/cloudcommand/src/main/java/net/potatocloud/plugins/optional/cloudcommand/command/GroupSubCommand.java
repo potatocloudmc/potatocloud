@@ -9,6 +9,7 @@ import net.potatocloud.api.property.DefaultProperties;
 import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.service.Service;
 import net.potatocloud.api.template.Template;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.common.PropertyUtil;
 import net.potatocloud.plugins.shared.MessagesConfig;
 
@@ -179,14 +180,14 @@ public class GroupSubCommand {
                         player.sendMessage(messages.get("group.edit.jvmflag.add").replaceText(text -> text.match("%%flag%%").replacement(value)));
                         return;
                     }
-                    case "minonlinecount" -> group.minServices(Integer.parseInt(value));
-                    case "maxonlinecount" -> group.maxServices(Integer.parseInt(value));
-                    case "maxplayers" -> group.maxPlayers(Integer.parseInt(value));
-                    case "maxmemory" -> group.maxMemory(Integer.parseInt(value));
-                    case "fallback" -> group.fallback(Boolean.parseBoolean(value));
-                    case "maintenance" -> group.maintenance(Boolean.parseBoolean(value));
-                    case "startpercentage" -> group.startPercentage(Integer.parseInt(value));
-                    case "startpriority" -> group.startPriority(Integer.parseInt(value));
+                    case "minonlinecount" -> group.minServices(InputValidator.checkMinServices(InputValidator.parseInt(value), group.maxServices()));
+                    case "maxonlinecount" -> group.maxServices(InputValidator.checkMaxServices(InputValidator.parseInt(value), group.minServices()));
+                    case "maxplayers" -> group.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
+                    case "maxmemory" -> group.maxMemory(InputValidator.checkMaxMemory(InputValidator.parseInt(value)));
+                    case "fallback" -> group.fallback(InputValidator.parseBoolean(value));
+                    case "maintenance" -> group.maintenance(InputValidator.parseBoolean(value));
+                    case "startpercentage" -> group.startPercentage(InputValidator.checkStartPercentage(InputValidator.parseInt(value)));
+                    case "startpriority" -> group.startPriority(InputValidator.parseInt(value));
                     default -> {
                         player.sendMessage(messages.get("group.edit.usage"));
                         return;
@@ -194,7 +195,7 @@ public class GroupSubCommand {
                 }
                 groupManager.update(group);
                 player.sendMessage(messages.get("group.edit.success").replaceText(text -> text.match("%key%").replacement(key)).replaceText(text -> text.match("%value%").replacement(value)).replaceText(text -> text.match("%name%").replacement(name)));
-            } catch (NumberFormatException e) {
+            } catch (IllegalArgumentException e) {
                 player.sendMessage(messages.get("group.edit.usage"));
             }
         }, () -> player.sendMessage(messages.get("group.not-found").replaceText(text -> text.match("%name%").replacement(name))));

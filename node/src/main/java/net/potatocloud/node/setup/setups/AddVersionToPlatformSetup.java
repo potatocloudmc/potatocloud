@@ -4,6 +4,7 @@ import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.platform.PlatformVersion;
 import net.potatocloud.api.platform.impl.PlatformVersionImpl;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.node.Node;
 import net.potatocloud.node.console.Console;
 import net.potatocloud.node.screen.ScreenManager;
@@ -29,9 +30,12 @@ public class AddVersionToPlatformSetup extends Setup {
     @Override
     public void initQuestions() {
         text("name", "What is the name of the version?")
-                .customValidator(input -> platform.hasVersion(input)
-                        ? AnswerResult.error("This version already exists for this platform")
-                        : AnswerResult.success())
+                .customValidator(input -> {
+                    InputValidator.checkVersionName(input);
+                    return platform.hasVersion(input)
+                            ? AnswerResult.error("This version already exists for this platform")
+                            : AnswerResult.success();
+                })
                 .add();
 
         bool("use_download", """
@@ -45,13 +49,7 @@ public class AddVersionToPlatformSetup extends Setup {
 
                     if (!useDownload) {
                         try {
-                            final String name = answers.get("name");
-
-                            if (name.contains("..") || name.contains("/") || name.contains("\\")) {
-                                throw new IllegalArgumentException("Can not create version directory with invalid characters");
-                            }
-
-                            Files.createDirectories(Path.of("platforms", platform.name(), name));
+                            Files.createDirectories(Path.of("platforms", platform.name(), answers.get("name")));
                         } catch (Exception e) {
                             throw new RuntimeException("Failed to create platform directory", e);
                         }
@@ -83,9 +81,7 @@ public class AddVersionToPlatformSetup extends Setup {
 
         text("download_url", "What is the download URL of this version?")
                 .customValidator(input -> {
-                    if (!input.startsWith("http://") && !input.startsWith("https://")) {
-                        return AnswerResult.error("Download URL must start with 'http://' or 'https://'");
-                    }
+                    InputValidator.checkDownloadUrl(input);
                     return AnswerResult.success();
                 })
                 .skipIf(answers -> {

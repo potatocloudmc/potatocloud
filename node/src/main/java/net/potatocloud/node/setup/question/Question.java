@@ -52,7 +52,11 @@ public record Question(
         }
 
         if (customValidator != null) {
-            return customValidator.validate(input);
+            try {
+                return customValidator.validate(input);
+            } catch (IllegalArgumentException e) {
+                return AnswerResult.error(e.getMessage());
+            }
         }
 
         return AnswerResult.success();

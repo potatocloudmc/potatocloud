@@ -6,6 +6,7 @@ import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.platform.PlatformManager;
 import net.potatocloud.api.platform.PlatformVersion;
 import net.potatocloud.api.property.DefaultProperties;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.node.Node;
 import net.potatocloud.node.console.Console;
 import net.potatocloud.node.screen.ScreenManager;
@@ -33,9 +34,12 @@ public class GroupConfigurationSetup extends Setup {
     @Override
     public void initQuestions() {
         text("name", "What is the name of this group?")
-                .customValidator(input -> groupManager.exists(input)
-                        ? AnswerResult.error("A group with the same name already exists")
-                        : AnswerResult.success())
+                .customValidator(input -> {
+                    InputValidator.checkName(input);
+                    return groupManager.exists(input)
+                            ? AnswerResult.error("A group with the same name already exists")
+                            : AnswerResult.success();
+                })
                 .add();
 
         text("platform", "Which platform should be used by this group?")
@@ -59,17 +63,33 @@ public class GroupConfigurationSetup extends Setup {
 
         number("min_online_count", "How many services of this group should always be online?")
                 .defaultAnswer("1")
+                .customValidator(input -> {
+                    InputValidator.checkMinServices(Integer.parseInt(input), Integer.MAX_VALUE);
+                    return AnswerResult.success();
+                })
                 .add();
 
         number("max_online_count", "What is the maximum number of online services in this group?")
                 .defaultAnswer("1")
+                .customValidator(input -> {
+                    InputValidator.checkMaxServices(Integer.parseInt(input), Integer.parseInt(answers.get("min_online_count")));
+                    return AnswerResult.success();
+                })
                 .add();
 
         number("max_players", "What is the maximum number of players per service?")
+                .customValidator(input -> {
+                    InputValidator.checkMaxPlayers(Integer.parseInt(input));
+                    return AnswerResult.success();
+                })
                 .add();
 
         number("max_memory", "What is the maximum memory a service can use in this group? (In MB)")
                 .suggestions(() -> List.of("256", "512", "1024", "1536", "2048", "3072", "4096", "6144", "8192"))
+                .customValidator(input -> {
+                    InputValidator.checkMaxMemory(Integer.parseInt(input));
+                    return AnswerResult.success();
+                })
                 .add();
 
         bool("fallback", "Is this group a fallback?")
@@ -87,6 +107,10 @@ public class GroupConfigurationSetup extends Setup {
 
         number("start_percentage", "At which percentage of online players should new services be started? (-1 = disabled)")
                 .defaultAnswer("80")
+                .customValidator(input -> {
+                    InputValidator.checkStartPercentage(Integer.parseInt(input));
+                    return AnswerResult.success();
+                })
                 .add();
 
         bool("velocity_modern_forwarding", "Do you want to use Velocity modern forwarding? Modern forwarding is more secure but will break support for versions below 1.13")

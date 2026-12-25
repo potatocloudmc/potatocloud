@@ -9,6 +9,7 @@ import net.potatocloud.api.platform.PlatformBase;
 import net.potatocloud.api.platform.PlatformBuilder;
 import net.potatocloud.api.platform.PlatformVersion;
 import net.potatocloud.api.platform.impl.PlatformVersionImpl;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.module.rest.RestServer;
 import net.potatocloud.module.rest.auth.Scope;
 import net.potatocloud.module.rest.error.ApiException;
@@ -48,7 +49,8 @@ public final class PlatformRoutes {
     private void create(Context ctx) {
         final PlatformCreate request = RequestHelper.read(ctx, PlatformCreate.class);
 
-        RequestHelper.requireName(request.name());
+        InputValidator.checkName(request.name());
+        InputValidator.checkDownloadUrl(request.downloadUrl());
 
         if (api.platformManager().exists(request.name())) {
             throw ApiException.conflict("Platform " + request.name() + " already exists");
@@ -90,7 +92,8 @@ public final class PlatformRoutes {
         final Platform platform = FindHelper.platform(ctx.pathParam("name"));
         final PlatformVersionCreate request = RequestHelper.read(ctx, PlatformVersionCreate.class);
 
-        RequestHelper.require(request.name() != null && !request.name().isBlank(), "name is required");
+        InputValidator.checkVersionName(request.name());
+        InputValidator.checkDownloadUrl(request.downloadUrl());
 
         if (platform.hasVersion(request.name())) {
             throw ApiException.conflict("Platform " + platform.name() + " already has version " + request.name());

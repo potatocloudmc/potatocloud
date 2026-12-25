@@ -10,6 +10,7 @@ import net.potatocloud.api.service.ServiceManager;
 import net.potatocloud.api.template.Template;
 import net.potatocloud.api.template.TemplateCopyOptions;
 import net.potatocloud.api.utils.TimeFormatter;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.common.PropertyUtil;
 import net.potatocloud.plugins.shared.MessagesConfig;
 
@@ -131,7 +132,7 @@ public class ServiceSubCommand {
 
             try {
                 if (key.equals("maxplayers")) {
-                    service.maxPlayers(Integer.parseInt(value));
+                    service.maxPlayers(InputValidator.checkMaxPlayers(InputValidator.parseInt(value)));
                 } else {
                     player.sendMessage(messages.get("service.edit.usage"));
                     return;
@@ -141,7 +142,7 @@ public class ServiceSubCommand {
                         .replaceText(text -> text.match("%key%").replacement(key))
                         .replaceText(text -> text.match("%value%").replacement(value))
                         .replaceText(text -> text.match("%name%").replacement(name)));
-            } catch (NumberFormatException e) {
+            } catch (IllegalArgumentException e) {
                 player.sendMessage(messages.get("service.edit.usage"));
             }
         }, () -> player.sendMessage(messages.get("no-service")));

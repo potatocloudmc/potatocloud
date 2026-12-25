@@ -9,6 +9,7 @@ import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.platform.PlatformVersion;
 import net.potatocloud.api.property.PropertyKey;
 import net.potatocloud.api.template.Template;
+import net.potatocloud.common.InputValidator;
 import net.potatocloud.module.rest.RestServer;
 import net.potatocloud.module.rest.auth.Scope;
 import net.potatocloud.module.rest.error.ApiException;
@@ -48,7 +49,7 @@ public final class GroupRoutes {
     private void create(Context ctx) {
         final GroupCreate request = RequestHelper.read(ctx, GroupCreate.class);
 
-        RequestHelper.requireName(request.name());
+        InputValidator.checkName(request.name());
         RequestHelper.require(request.platform() != null, "platform is required");
         RequestHelper.require(request.platformVersion() != null, "platformVersion is required");
 
@@ -214,10 +215,10 @@ public final class GroupRoutes {
     }
 
     private void validate(int minServices, int maxServices, int maxPlayers, int maxMemory, int startPercentage) {
-        RequestHelper.require(minServices >= 0, "minServices cannot be negative");
-        RequestHelper.require(maxServices >= minServices, "maxServices cannot be lower than minServices");
-        RequestHelper.require(maxPlayers >= 0, "maxPlayers cannot be negative");
-        RequestHelper.require(maxMemory > 0, "maxMemory must be greater than 0");
-        RequestHelper.require(startPercentage >= 0 && startPercentage <= 100, "startPercentage must be between 0 and 100");
+        InputValidator.checkMaxServices(maxServices, minServices);
+        InputValidator.checkMinServices(minServices, maxServices);
+        InputValidator.checkMaxPlayers(maxPlayers);
+        InputValidator.checkMaxMemory(maxMemory);
+        InputValidator.checkStartPercentage(startPercentage);
     }
 }
