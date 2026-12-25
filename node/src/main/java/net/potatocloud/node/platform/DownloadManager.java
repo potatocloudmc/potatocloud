@@ -16,11 +16,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DownloadManager {
 
     private final Path platformsDirectory;
     private final Logger logger;
+    private final Set<String> failedUpdateChecks = ConcurrentHashMap.newKeySet();
 
     public DownloadManager(Path platformsDirectory, Logger logger) {
         this.platformsDirectory = platformsDirectory;
@@ -70,8 +73,28 @@ public class DownloadManager {
                 .findFirst()
                 .orElse(null);
 
+        final Path platformDirectory = PlatformUtils.getDirectoryOfPlatform(platform, version);
+        
+        // the NeoForge jar does not start without its libraries folder, so both have to exist
+        final boolean missingLibraries = platform.neoForgeBased() && !Files.exists(platformDirectory.resolve("libraries"));
+        
+        final boolean missingFiles = Files.notExists(platformJarPath) || missingLibraries;
+
         if ((version.downloadUrl() == null || version.downloadUrl().isEmpty()) && parser != null) {
-            parser.parse(version, platform.downloadUrl());
+            try {
+                parser.parse(version, platform.downloadUrl());
+            } catch (RuntimeException e) {
+                if (missingFiles) {
+                    throw new RuntimeException("Platform " + platform.name() + " version " + version.name()
+                            + " is not installed and could not be downloaded: " + e.getMessage(), e);
+                }
+
+                if (failedUpdateChecks.add(version.fullName())) {
+                    logger.warn("Could not check for updates of platform &a" + platform.name() + " &7version &a" + version.name()
+                            + "&7, using the existing version");
+                }
+                return;
+            }
         }
 
         if (version.downloadUrl() == null || version.downloadUrl().isEmpty()) {
@@ -79,10 +102,7 @@ public class DownloadManager {
             return;
         }
 
-        final Path platformDirectory = PlatformUtils.getDirectoryOfPlatform(platform, version);
-        final boolean missingLibraries = platform.neoForgeBased() && !Files.exists(platformDirectory.resolve("libraries"));
-
-        if (Files.notExists(platformJarPath) || missingLibraries) {
+        if (missingFiles) {
             download(platform, version, platformJarPath);
             return;
         }
