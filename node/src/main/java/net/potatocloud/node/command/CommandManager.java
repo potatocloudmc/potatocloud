@@ -44,7 +44,12 @@ public class CommandManager {
 
         final String[] args = parts.length > 1 ? Arrays.copyOfRange(parts, 1, parts.length) : new String[0];
 
-        command.execute(args);
+        try {
+            command.execute(args);
+        } catch (Exception e) {
+            logger.error("Failed to execute command &a" + input);
+            logger.exception(e);
+        }
     }
 
     public Command getCommand(String name) {
