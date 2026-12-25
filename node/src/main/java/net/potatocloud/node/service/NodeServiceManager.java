@@ -103,7 +103,7 @@ public final class NodeServiceManager implements ServiceManager {
         scheduler.scheduleAtFixedRate(
                 new ServiceMemoryUpdater(runtimes, this, server, clusterManager),
                 0,
-                2,
+                5,
                 TimeUnit.SECONDS
         );
     }
