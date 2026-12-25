@@ -52,6 +52,7 @@ public interface ServiceManager {
         return fallbackServices().stream()
                 .filter(Service::running)
                 .filter(service -> !service.full())
+                .filter(service -> !service.group().maintenance())
                 .min(Comparator.comparingInt(Service::playerCount));
     }
 
