@@ -53,7 +53,7 @@ public class CloudPlayerManagerImpl implements CloudPlayerManager {
     @Override
     public Optional<CloudPlayer> find(String username) {
         return onlinePlayers.stream()
-                .filter(player -> player.username().equals(username))
+                .filter(player -> player.username().equalsIgnoreCase(username))
                 .findFirst();
     }
 
