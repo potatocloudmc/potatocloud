@@ -300,7 +300,7 @@ public final class NodeServiceManager implements ServiceManager {
                 clusterManager.broadcast(new ServiceStartingPacket(service.name()));
                 eventBus.publish(new ServiceStartingEvent(service.name()));
             } catch (Exception e) {
-                logger.error("Failed to start service &a" + service.name() + "&8: &c" + e.getMessage());
+                logger.error("Failed to start service &a" + service.name() + "&8: &c" + (e.getCause() != null ? e.getCause() : e));
                 runtimes.remove(service.name());
                 services.remove(service.name().toLowerCase());
                 screenManager.unregister(service.name());

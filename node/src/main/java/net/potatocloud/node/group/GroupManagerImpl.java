@@ -165,7 +165,7 @@ public final class GroupManagerImpl implements GroupManager {
                     try {
                         groups.add(GroupStorage.load(path));
                     } catch (Exception e) {
-                        logger.error("Failed to load group file&8: &a" + path.getFileName());
+                        logger.error("Failed to load group file &a" + path.getFileName() + "&8: &c" + e.getMessage());
                     }
                 });
     }

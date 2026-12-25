@@ -70,7 +70,7 @@ public final class ModuleLoader {
                 } catch (Exception ignored) {
                 }
             }
-            logger.error("Failed to load module " + jar.getFileName() + ": " + e.getMessage());
+            logger.error("Failed to load module " + jar.getFileName() + ": " + e);
         }
     }
 }
