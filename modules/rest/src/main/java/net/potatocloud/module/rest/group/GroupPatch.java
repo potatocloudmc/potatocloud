@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Set;
 
 public record GroupPatch(
-        String node,
         String platform,
         String platformVersion,
         List<String> templates,

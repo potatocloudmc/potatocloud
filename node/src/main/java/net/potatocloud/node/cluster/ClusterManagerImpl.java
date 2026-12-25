@@ -275,6 +275,9 @@ public final class ClusterManagerImpl implements ClusterManager {
 
     @Override
     public Optional<ClusterNode> find(String name) {
+        if (name == null) {
+            return Optional.empty();
+        }
         if (localNode.name().equals(name)) {
             return Optional.of(localNode);
         }

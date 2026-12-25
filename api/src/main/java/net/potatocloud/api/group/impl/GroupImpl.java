@@ -110,11 +110,6 @@ public class GroupImpl implements Group {
         return CloudAPI.instance().clusterManager().find(nodeName);
     }
 
-    @Override
-    public void node(ClusterNode node) {
-        nodeName(node == null ? null : node.name());
-    }
-
     public void nodeName(String nodeName) {
         this.nodeName = nodeName;
     }

@@ -27,7 +27,7 @@ public record ServiceResponse(
         return new ServiceResponse(
                 service.name(),
                 service.id(),
-                service.group().name(),
+                service.group() == null ? null : service.group().name(),
                 service.node().map(ClusterNode::name).orElse(null),
                 service.host(),
                 service.port(),

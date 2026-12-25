@@ -32,11 +32,11 @@ public final class GroupAddHandler implements PacketHandler<GroupAddPacket> {
             return;
         }
 
+        groupManager.addGroup(packet.group());
+
         if (ctx.connection().type() == ConnectionType.NODE) {
-            groupManager.registerGroup(packet.group());
             server.broadcast().connectors().send(packet);
         } else {
-            groupManager.addGroup(packet.group());
             server.broadcast().connectors().exclude(ctx.connection()).send(packet);
             clusterManager.broadcast(packet);
             eventBus.publish(new GroupCreatedEvent(packet.group().name()));

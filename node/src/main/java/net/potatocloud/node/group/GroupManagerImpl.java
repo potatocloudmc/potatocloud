@@ -1,6 +1,7 @@
 package net.potatocloud.node.group;
 
 import net.potatocloud.api.CloudAPI;
+import net.potatocloud.api.cluster.ClusterNode;
 import net.potatocloud.api.event.EventBus;
 import net.potatocloud.api.event.events.group.GroupCreatedEvent;
 import net.potatocloud.api.event.events.group.GroupDeletedEvent;
@@ -27,8 +28,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
-public class GroupManagerImpl implements GroupManager {
+public final class GroupManagerImpl implements GroupManager {
 
     private final List<Group> groups = new ArrayList<>();
 
@@ -86,11 +88,12 @@ public class GroupManagerImpl implements GroupManager {
             return;
         }
 
-        for (Template template : group.templates()) {
-            Node.instance().templateManager().create(template);
+        if (isLocal(group)) {
+            for (Template template : group.templates()) {
+                Node.instance().templateManager().create(template);
+            }
+            GroupStorage.save(group, groupsPath);
         }
-
-        GroupStorage.save(group, groupsPath);
         groups.add(group);
     }
 
@@ -107,25 +110,22 @@ public class GroupManagerImpl implements GroupManager {
 
     @Override
     public void delete(Group group) {
-        if (!deleteLocal(group.name())) {
+        if (!exists(group.name())) {
             return;
         }
 
-        server.broadcast().connectors().send(new GroupDeletePacket(group.name()));
         clusterManager.broadcast(new GroupDeletePacket(group.name()));
+        deleteLocal(group).join();
+
+        server.broadcast().connectors().send(new GroupDeletePacket(group.name()));
         eventBus.publish(new GroupDeletedEvent(group.name()));
     }
 
-    public boolean deleteLocal(String name) {
-        return find(name)
-                .filter(groups::contains)
-                .map(this::deleteLocal)
-                .orElse(false);
-    }
-
-    private boolean deleteLocal(Group group) {
-        CloudAPI.instance().serviceManager().stop(group).join();
-
+    public CompletableFuture<Void> deleteLocal(Group group) {
+        final CompletableFuture<Void> stopped = isLocal(group)
+                ? CloudAPI.instance().serviceManager().stop(group)
+                : CompletableFuture.completedFuture(null);
+                
         groups.remove(group);
 
         final Path filePath = groupsPath.resolve(group.name() + ".yml");
@@ -134,17 +134,23 @@ public class GroupManagerImpl implements GroupManager {
         } catch (IOException e) {
             logger.error("Failed to delete group file for: " + group.name());
         }
-        return true;
+        return stopped;
     }
 
     @Override
     public void update(Group group) {
-        GroupStorage.save(group, groupsPath);
+        if (isLocal(group)) {
+            GroupStorage.save(group, groupsPath);
+        }
 
         final GroupUpdatePacket updatePacket = GroupUpdatePacket.of(group);
         server.broadcast().connectors().send(updatePacket);
         clusterManager.broadcast(updatePacket);
         eventBus.publish(new GroupUpdatedEvent(group.name()));
+    }
+
+    public boolean isLocal(Group group) {
+        return clusterManager.isLocal(group.node().map(ClusterNode::name).orElse(null));
     }
 
     private void loadGroups() {

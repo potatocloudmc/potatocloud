@@ -29,16 +29,16 @@ public final class GroupDeleteHandler implements PacketHandler<GroupDeletePacket
         final GroupDeletePacket packet = ctx.packet();
 
         if (ctx.connection().type() == ConnectionType.NODE) {
-            groupManager.unregisterGroup(packet.groupName());
+            groupManager.find(packet.groupName()).ifPresent(groupManager::deleteLocal);
             server.broadcast().connectors().send(packet);
         } else {
-            final boolean deleted = groupManager.deleteLocal(packet.groupName());
-            server.broadcast().connectors().exclude(ctx.connection()).send(packet);
-            clusterManager.broadcast(packet);
+            groupManager.find(packet.groupName()).ifPresent(group -> {
+                clusterManager.broadcast(packet);
+                groupManager.deleteLocal(group).join();
 
-            if (deleted) {
+                server.broadcast().connectors().exclude(ctx.connection()).send(packet);
                 eventBus.publish(new GroupDeletedEvent(packet.groupName()));
-            }
+            });
         }
     }
 }

@@ -133,9 +133,6 @@ public final class GroupRoutes {
 
             group.platform(platform, version(platform, versionName));
         }
-        if (request.node() != null) {
-            group.node(FindHelper.node(request.node()));
-        }
         if (request.minServices() != null) {
             group.minServices(request.minServices());
         }

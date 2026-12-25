@@ -34,13 +34,6 @@ public interface Group extends PropertyHolder {
     Optional<ClusterNode> node();
 
     /**
-     * Sets the node of the group.
-     *
-     * @param node the new node of the group, or null to remove it
-     */
-    void node(ClusterNode node);
-
-    /**
      * Gets the platform of the group.
      *
      * @return the platform of the group
@@ -107,7 +100,7 @@ public interface Group extends PropertyHolder {
      */
     default Set<CloudPlayer> players() {
         return CloudAPI.instance().playerManager().players().stream()
-                .filter(player -> player.service().stream().anyMatch(service -> service.group().equals(this)))
+                .filter(player -> player.service().stream().anyMatch(service -> equals(service.group())))
                 .collect(Collectors.toSet());
     }
 
@@ -258,7 +251,7 @@ public interface Group extends PropertyHolder {
      */
     default List<Service> services() {
         return CloudAPI.instance().serviceManager().services().stream()
-                .filter(service -> service.group().equals(this))
+                .filter(service -> equals(service.group()))
                 .toList();
     }
 }

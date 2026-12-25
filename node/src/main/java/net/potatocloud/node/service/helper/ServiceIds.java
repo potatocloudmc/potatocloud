@@ -14,7 +14,7 @@ public final class ServiceIds {
 
     public static int nextId(Group group, Map<String, Service> services) {
         final Set<Integer> usedIds = services.values().stream()
-                .filter(service -> service.group().equals(group))
+                .filter(service -> group.equals(service.group()))
                 .map(Service::id)
                 .collect(Collectors.toSet());
 

@@ -38,7 +38,7 @@ public final class ServiceRoutes {
         final String state = ctx.queryParam("state");
 
         ctx.json(api.serviceManager().services().stream()
-                .filter(service -> group == null || service.group().name().equalsIgnoreCase(group))
+                .filter(service -> group == null || service.group() != null && service.group().name().equalsIgnoreCase(group))
                 .filter(service -> state == null || service.state().name().equalsIgnoreCase(state))
                 .map(ServiceResponse::from)
                 .toList());

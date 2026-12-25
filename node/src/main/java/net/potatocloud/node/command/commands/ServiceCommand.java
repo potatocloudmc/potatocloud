@@ -39,7 +39,7 @@ public class ServiceCommand extends Command {
                     }
 
                     final Service service = ctx.get("service");
-                    if (service == null) {
+                    if (service == null || service.group() == null) {
                         return List.of();
                     }
 
@@ -127,7 +127,7 @@ public class ServiceCommand extends Command {
                     final Service service = ctx.get("service");
 
                     logger.info("&7Info for service &a" + service.name() + "&8:");
-                    logger.info("&8» &7Group: &a" + service.group().name());
+                    logger.info("&8» &7Group: &a" + (service.group() == null ? "none" : service.group().name()));
                     logger.info("&8» &7Port: &a" + service.port());
                     logger.info("&8» &7State: &a" + service.state());
                     logger.info("&8» &7Online Players: &a" + service.playerCount());
@@ -148,7 +148,7 @@ public class ServiceCommand extends Command {
 
                     logger.info("All services&8:");
                     for (Service service : services) {
-                        logger.info("&8» &a" + service.name() + " &7- Group: &a" + service.group().name() + " &7- State: &a" + service.state());
+                        logger.info("&8» &a" + service.name() + " &7- Group: &a" + (service.group() == null ? "none" : service.group().name()) + " &7- State: &a" + service.state());
                     }
                 });
 

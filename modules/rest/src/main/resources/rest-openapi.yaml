@@ -451,7 +451,6 @@ components:
     GroupPatch:
       type: object
       properties:
-        node: { type: string }
         platform: { type: string }
         platformVersion: { type: string }
         templates: { type: array, items: { type: string } }
@@ -473,6 +472,7 @@ components:
           required: [name, platform, platformVersion]
           properties:
             name: { type: string }
+            node: { type: string }
             staticServices: { type: boolean }
             properties: { $ref: "#/components/schemas/Properties" }
 

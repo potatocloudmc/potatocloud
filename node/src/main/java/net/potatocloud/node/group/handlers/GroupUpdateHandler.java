@@ -2,7 +2,6 @@ package net.potatocloud.node.group.handlers;
 
 import net.potatocloud.api.event.EventBus;
 import net.potatocloud.api.event.events.group.GroupUpdatedEvent;
-import net.potatocloud.api.group.GroupManager;
 import net.potatocloud.api.group.impl.GroupImpl;
 import net.potatocloud.common.PropertyUtil;
 import net.potatocloud.network.ConnectionType;
@@ -17,12 +16,12 @@ import net.potatocloud.node.group.config.GroupStorage;
 
 public final class GroupUpdateHandler implements PacketHandler<GroupUpdatePacket> {
 
-    private final GroupManager groupManager;
+    private final GroupManagerImpl groupManager;
     private final NetworkServer server;
     private final ClusterManagerImpl clusterManager;
     private final EventBus eventBus;
 
-    public GroupUpdateHandler(GroupManager groupManager, NetworkServer server, ClusterManagerImpl clusterManager, EventBus eventBus) {
+    public GroupUpdateHandler(GroupManagerImpl groupManager, NetworkServer server, ClusterManagerImpl clusterManager, EventBus eventBus) {
         this.groupManager = groupManager;
         this.server = server;
         this.clusterManager = clusterManager;
@@ -50,7 +49,6 @@ public final class GroupUpdateHandler implements PacketHandler<GroupUpdatePacket
 
             group.templates().clear();
             packet.templates().forEach(group::addTemplate);
-            group.templates().forEach(Node.instance().templateManager()::create);
 
             group.customJvmFlags().clear();
             packet.customJvmFlags().forEach(group::addCustomJvmFlag);
@@ -58,8 +56,9 @@ public final class GroupUpdateHandler implements PacketHandler<GroupUpdatePacket
             group.properties().clear();
             packet.propertyMap().forEach((key, value) -> PropertyUtil.setUnchecked(group, key, value));
 
-            if (ctx.connection().type() == ConnectionType.CONNECTOR && groupManager instanceof GroupManagerImpl groupManagerImpl) {
-                GroupStorage.save(group, groupManagerImpl.groupsPath());
+            if (groupManager.isLocal(group)) {
+                group.templates().forEach(Node.instance().templateManager()::create);
+                GroupStorage.save(group, groupManager.groupsPath());
             }
         });
 
