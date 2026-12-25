@@ -221,15 +221,18 @@ public final class JvmServiceRuntime implements ServiceRuntime {
 
     @Override
     public boolean isAlive() {
-        return process != null && process.isAlive();
+        final Process current = process;
+        return current != null && current.isAlive();
     }
 
     @Override
     public int usedMemory() {
-        if (!isAlive() || osProcess == null) {
+        final OSProcess current = osProcess;
+        if (!isAlive() || current == null) {
             return 0;
         }
-        return (int) (osProcess.getResidentMemory() / 1024 / 1024);
+        current.updateAttributes();
+        return (int) (current.getResidentMemory() / 1024 / 1024);
     }
 
     @Override
