@@ -6,6 +6,7 @@ import net.potatocloud.api.group.GroupManager;
 import net.potatocloud.api.logging.Logger;
 import net.potatocloud.api.property.DefaultProperties;
 import net.potatocloud.api.property.PropertyKey;
+import net.potatocloud.api.service.Service;
 import net.potatocloud.api.service.ServiceManager;
 import net.potatocloud.api.template.Template;
 import net.potatocloud.common.InputValidator;
@@ -60,7 +61,10 @@ public class GroupCommand extends Command {
 
                     logger.info("Loaded groups&8:");
                     for (Group group : groups) {
-                        logger.info("&8» &a" + group.name());
+                        logger.info("&8» &a" + group.name() +
+                                " &7- Platform: &a" + group.platformName() + " " + group.platformVersionName() +
+                                " &7- Services: &a" + group.services().stream().filter(Service::running).count() + "&8/&a" + group.maxServices() +
+                                " &7- Players: &a" + group.players().size());
                     }
                 });
 

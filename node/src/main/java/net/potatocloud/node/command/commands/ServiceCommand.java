@@ -148,7 +148,11 @@ public class ServiceCommand extends Command {
 
                     logger.info("All services&8:");
                     for (Service service : services) {
-                        logger.info("&8» &a" + service.name() + " &7- Group: &a" + (service.group() == null ? "none" : service.group().name()) + " &7- State: &a" + service.state());
+                        logger.info("&8» &a" + service.name() +
+                                " &7- Group: &a" + (service.group() == null ? "none" : service.group().name()) +
+                                " &7- State: &a" + service.state() +
+                                " &7- Players: &a" + service.playerCount() + "&8/&a" + service.maxPlayers() +
+                                " &7- Port: &a" + service.port());
                     }
                 });
 
