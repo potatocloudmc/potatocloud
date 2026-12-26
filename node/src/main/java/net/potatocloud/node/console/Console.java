@@ -62,7 +62,9 @@ public final class Console {
 
     public String defaultPrompt() {
         final String rawPrompt = config.console().prompt();
-        return ConsoleColor.format(rawPrompt.replace("%user%", System.getProperty("user.name")));
+        return ConsoleColor.format(rawPrompt
+                .replace("%user%", System.getProperty("user.name"))
+                .replace("%node%", config.cluster().name()));
     }
 
     public String prompt() {

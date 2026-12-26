@@ -1,5 +1,5 @@
 console:
-  # Console prompt text (%user% = current user)
+  # Console prompt text (%user% = current user, %node% = node name)
   prompt: '&7&a%user%&7@cloud ~> '
 
   # Show banner on startup
