@@ -14,8 +14,8 @@ public final class GroupSerializer implements TypeSerializer<Group> {
     public void write(PacketBuffer buffer, Group group) {
         buffer.writeString(group.name());
         buffer.writeString(group.node().map(ClusterNode::name).orElse(null));
-        buffer.writeString(group.platform().name());
-        buffer.writeString(group.platformVersion().name());
+        buffer.writeString(group.platformName());
+        buffer.writeString(group.platformVersionName());
         buffer.writeString(group.javaCommand());
         buffer.write(group.customJvmFlags(), CollectionSerializers.set(String.class));
         buffer.writeVarInt(group.maxPlayers());

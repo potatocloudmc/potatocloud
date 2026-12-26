@@ -34,6 +34,20 @@ public interface Group extends PropertyHolder {
     Optional<ClusterNode> node();
 
     /**
+     * Gets the name of the platform of the group, even if the platform is unknown on this node.
+     *
+     * @return the platform name of the group
+     */
+    String platformName();
+
+    /**
+     * Gets the name of the platform version of the group, even if the version is unknown on this node.
+     *
+     * @return the platform version name of the group
+     */
+    String platformVersionName();
+
+    /**
      * Gets the platform of the group.
      *
      * @return the platform of the group

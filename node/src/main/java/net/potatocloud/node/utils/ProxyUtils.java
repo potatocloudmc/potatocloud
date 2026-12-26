@@ -1,6 +1,7 @@
 package net.potatocloud.node.utils;
 
 import net.potatocloud.api.group.Group;
+import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.property.DefaultProperties;
 import net.potatocloud.node.Node;
 
@@ -16,7 +17,9 @@ public final class ProxyUtils {
     }
 
     public static List<Group> getProxyGroups() {
-        return Node.instance().groupManager().groups().stream().filter(group -> group.platform().proxy()).toList();
+        return Node.instance().groupManager().groups().stream()
+                .filter(group -> Node.instance().platformManager().find(group.platformName()).filter(Platform::proxy).isPresent())
+                .toList();
     }
 
     public static boolean isProxyModernForwarding() {

@@ -35,8 +35,8 @@ public record GroupUpdatePacket(
         return new GroupUpdatePacket(
                 group.name(),
                 group.node().map(ClusterNode::name).orElse(null),
-                group.platform().name(),
-                group.platformVersion().name(),
+                group.platformName(),
+                group.platformVersionName(),
                 group.javaCommand(),
                 group.customJvmFlags(),
                 group.maxPlayers(),

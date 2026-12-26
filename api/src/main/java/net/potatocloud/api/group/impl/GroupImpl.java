@@ -110,6 +110,16 @@ public class GroupImpl implements Group {
     }
 
     @Override
+    public String platformName() {
+        return platformName;
+    }
+
+    @Override
+    public String platformVersionName() {
+        return platformVersionName;
+    }
+
+    @Override
     public Platform platform() {
         return CloudAPI.instance().platformManager().find(platformName).orElseThrow(() -> new IllegalStateException("Platform not found: " + platformName));
     }

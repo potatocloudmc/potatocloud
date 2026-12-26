@@ -11,6 +11,7 @@ import com.velocitypowered.api.proxy.server.RegisteredServer;
 import com.velocitypowered.api.proxy.server.ServerInfo;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.potatocloud.api.event.events.group.GroupUpdatedEvent;
+import net.potatocloud.api.platform.Platform;
 import net.potatocloud.api.service.Service;
 import net.potatocloud.connector.ConnectorAPI;
 import net.potatocloud.connector.event.ConnectPlayerWithServiceEvent;
@@ -89,7 +90,7 @@ public final class VelocityPlugin {
             return;
         }
 
-        if (service.group().platform().proxy()) {
+        if (api.platformManager().find(service.group().platformName()).filter(Platform::proxy).isPresent()) {
             return;
         }
 
