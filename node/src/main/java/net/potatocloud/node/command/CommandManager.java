@@ -38,7 +38,9 @@ public class CommandManager {
         }
 
         if (command == null) {
-            logger.info("Command &a" + input + " &7does &cnot &7exist");
+            logger.info("Command &a" + input + " &7does not exist");
+            CommandSuggestion.find(input, getAllCommandNames())
+                    .ifPresent(suggestion -> logger.info("&8» &7Did you mean &a" + suggestion + "&7?"));
             return;
         }
 

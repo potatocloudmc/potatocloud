@@ -6,6 +6,7 @@ import net.potatocloud.node.Node;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 public class Command {
@@ -58,6 +59,14 @@ public class Command {
                 sub.execute(args, 1, ctx);
                 return;
             }
+        }
+
+        final Optional<String> suggestion = CommandSuggestion.find(arg.toLowerCase(), subCommands.stream().map(SubCommand::name).toList());
+        if (suggestion.isPresent()) {
+            final Logger logger = Node.instance().logger();
+            logger.info("Command &a" + name + " " + arg + " &7does not exist");
+            logger.info("&8» &7Did you mean &a" + name + " " + suggestion.get() + "&7?");
+            return;
         }
 
         if (defaultExecutor != null) {
