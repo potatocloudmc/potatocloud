@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@CommandInfo(name = "service", description = "Manage services", aliases = {"ser", "serv", "s"})
+@CommandInfo(name = "service", description = "Manage services", aliases = {"ser"})
 public class ServiceCommand extends Command {
 
     public ServiceCommand(Logger logger, NodeServiceManager serviceManager, ScreenManager screenManager) {

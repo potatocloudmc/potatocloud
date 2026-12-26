@@ -15,7 +15,7 @@ import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 
-@CommandInfo(name = "cluster", description = "Manage cluster nodes", aliases = {"cl"})
+@CommandInfo(name = "cluster", description = "Manage cluster nodes")
 public final class ClusterCommand extends Command {
 
     public ClusterCommand(Logger logger, ClusterManagerImpl clusterManager) {

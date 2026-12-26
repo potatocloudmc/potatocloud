@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@CommandInfo(name = "group", description = "Manage groups", aliases = {"groups", "g"})
+@CommandInfo(name = "group", description = "Manage groups", aliases = {"groups"})
 public class GroupCommand extends Command {
 
     public GroupCommand(Logger logger, GroupManager groupManager, ServiceManager serviceManager) {
