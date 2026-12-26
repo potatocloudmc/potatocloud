@@ -20,7 +20,7 @@ public final class TimeFormatter {
 
         final long months = totalDays / 30;
         final long weeks = (totalDays % 30) / 7;
-        final long days = totalDays % 7;
+        final long days = (totalDays % 30) % 7;
 
         final long hours = duration.toHours() % 24;
         final long minutes = duration.toMinutes() % 60;
