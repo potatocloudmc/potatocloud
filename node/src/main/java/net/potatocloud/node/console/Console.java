@@ -38,6 +38,7 @@ public final class Console {
         this.lineReader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(new ConsoleCompleter(commandManager))
+                .highlighter(new ConsoleHighlighter(commandManager, config.console().primaryColorCode()))
                 .option(LineReader.Option.CASE_INSENSITIVE, true)
                 .build();
 
