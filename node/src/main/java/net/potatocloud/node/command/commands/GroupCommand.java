@@ -90,6 +90,16 @@ public class GroupCommand extends Command {
                     logger.info("&8» &7Fallback: " + (group.fallback() ? "&aYes" : "&cNo"));
                     logger.info("&8» &7Maintenance: " + (group.maintenance() ? "&aYes" : "&cNo"));
                     logger.info("&8» &7Static: " + (group.staticServices() ? "&aYes" : "&cNo"));
+                    logger.info("&8» &7Start Priority: &a" + group.startPriority());
+                    logger.info("&8» &7Start Percentage: " + (group.startPercentage() == -1 ? "&cDisabled" : "&a" + group.startPercentage() + "%"));
+                    
+                    if (group.javaCommand() != null && !group.javaCommand().equals("java")) {
+                        logger.info("&8» &7Java Command: &a" + group.javaCommand());
+                    }
+                    
+                    if (!group.customJvmFlags().isEmpty()) {
+                        logger.info("&8» &7JVM Flags: &a" + String.join(", ", group.customJvmFlags()));
+                    }
                 });
 
         sub("stop", "Stop all services in a group")
