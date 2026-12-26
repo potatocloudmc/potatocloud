@@ -168,10 +168,20 @@ public final class JvmServiceRuntime implements ServiceRuntime {
 
     @Override
     public void stop(Service service) {
-        if (process == null) {
-            return;
+        if (process != null) {
+            stopProcess(service);
         }
 
+        if (!group.staticServices() && directory != null && Files.exists(directory)) {
+            try {
+                FileUtils.deleteDirectory(directory);
+            } catch (Exception e) {
+                logger.error("Failed to delete directory of service &a" + service.name() + "&8: &c" + (e.getCause() != null ? e.getCause() : e));
+            }
+        }
+    }
+
+    private void stopProcess(Service service) {
         executeCommand("stop");
 
         try {
@@ -197,10 +207,6 @@ public final class JvmServiceRuntime implements ServiceRuntime {
             osProcess = null;
             processWriter = null;
             processReader = null;
-        }
-
-        if (!group.staticServices() && directory != null && Files.exists(directory)) {
-            FileUtils.deleteDirectory(directory);
         }
     }
 

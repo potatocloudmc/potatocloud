@@ -308,6 +308,7 @@ public final class NodeServiceManager implements ServiceManager {
                 screenManager.unregister(service.name());
                 server.broadcast().connectors().send(new ServiceRemovePacket(service.name(), service.host(), service.port()));
                 clusterManager.broadcast(new ServiceRemovePacket(service.name(), service.host(), service.port()));
+                runtime.stop(service);
             }
         });
 
