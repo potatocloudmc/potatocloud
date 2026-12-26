@@ -267,7 +267,6 @@ public final class NodeServiceManager implements ServiceManager {
         );
 
         addService(service);
-        runtimes.put(name, runtime);
 
         server.broadcast().connectors().send(new ServiceAddPacket(service));
         clusterManager.broadcast(new ServiceAddPacket(service));
@@ -283,14 +282,17 @@ public final class NodeServiceManager implements ServiceManager {
 
                 runtime.prepare(service);
 
-                if (service.state() == ServiceState.STOPPING || service.state() == ServiceState.STOPPED) {
-                    runtime.stop(service);
-                    return;
-                }
+                synchronized (service) {
+                    if (service.state() == ServiceState.STOPPING || service.state() == ServiceState.STOPPED) {
+                        runtime.stop(service);
+                        return;
+                    }
 
-                service.state(ServiceState.STARTING);
-                update(service);
-                runtime.start(service);
+                    service.state(ServiceState.STARTING);
+                    update(service);
+                    runtime.start(service);
+                    runtimes.put(name, runtime);
+                }
 
                 final String nodeInfo = config.cluster().enabled() ? " on node &a" + clusterManager.localNode().name() + "&7" : "";
                 logger.info("Service &a" + service.name() + "&7 is starting" + nodeInfo
